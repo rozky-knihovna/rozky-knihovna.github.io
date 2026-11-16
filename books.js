@@ -23,7 +23,7 @@ const books = [
     genre: "Fantasy",
     pages: 464,
     rating: 2.5,
-    finished: "2026-11-16",
+    finished: "2026-11-15",
     summary: `Wow, this book was unfortunately such a disappointment!`,
     spoiler: `I absolutely devoured the first part. I was staying up until 1 a.m. just so I could keep reading, which honestly hasn’t happened to me in a very long time. I was completely hooked.
 
