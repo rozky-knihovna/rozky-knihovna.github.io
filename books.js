@@ -17,6 +17,29 @@
 // =====================================================
 const books = [
   // ----- Books with a written review -----
+   {
+    title: "Rose in Chains",
+    author: "Julie Soto",
+    genre: "Fantasy",
+    pages: 464,
+    rating: 2.5,
+    finished: "2026-11-16",
+    summary: `Wow, this book was unfortunately such a disappointment!
+
+I absolutely devoured the first part. I was staying up until 1 a.m. just so I could keep reading, which honestly hasn’t happened to me in a very long time. I was completely hooked.
+
+But then Toven started describing their sex life, and I honestly found it off-putting. Suddenly, it felt like I was reading a completely different book. Some low-quality smut, almost. The sex he described having with Briony felt so incredibly inconsistent with the personality he had established up until that point. It just didn’t feel like him at all.
+
+Then I started getting increasingly frustrated with how Briony seemed to take the behaviour of every member of the Hearts family at face value. Why are they being so lenient with her? What is their motivation? Why doesn’t she question it more? How can she trust them so easily and so blindly? And yet, at the same time, she apparently doesn’t trust them enough to tell Toven that she needs to pass on a message? None of it really made sense to me.
+
+I also find it hard to believe that Briony wouldn’t recognise her own twin’s handwriting, especially when she had read that particular piece of writing countless times. And why didn’t it occur to her that she herself might be the chosen one mentioned in the prophecy? Why was she able to use magic despite wearing the collar? And why didn’t she investigate any of these things further? There were so many questions that Briony herself never seemed particularly interested in finding answers to.
+
+Vesper, as Toven’s familiar, also felt like an extremely forced and oddly placed element of the story. Almost as if the author needed to shoehorn her in to make the Mallow bond with Drake work.
+
+The beginning actually reminded me a lot of Alchemised, which might be part of why I enjoyed it so much in the first place.
+
+I almost wonder whether I would have enjoyed the character dynamics more if I had read the original Dramione fanfiction this book was based on. Perhaps some of the characters’ behaviour and their relationships would have made a lot more sense with that context.`
+  },
   {
     title: "The Night We Met",
     author: "Abby Jimenez",
