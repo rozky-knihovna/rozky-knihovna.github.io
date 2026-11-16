@@ -25,7 +25,7 @@ const books = [
     rating: 2.5,
     finished: "2026-11-15",
     summary: `Wow, this book was unfortunately such a disappointment!`,
-    spoiler: `I absolutely devoured the first part. I was staying up until 1 a.m. just so I could keep reading, which honestly hasn’t happened to me in a very long time. I was completely hooked.
+    spoilers: `I absolutely devoured the first part. I was staying up until 1 a.m. just so I could keep reading, which honestly hasn’t happened to me in a very long time. I was completely hooked.
 
 But then Toven started describing their sex life, and I honestly found it off-putting. Suddenly, it felt like I was reading a completely different book. Some low-quality smut, almost. The sex he described having with Briony felt so incredibly inconsistent with the personality he had established up until that point. It just didn’t feel like him at all.
 
