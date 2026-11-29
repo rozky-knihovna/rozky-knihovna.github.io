@@ -17,14 +17,24 @@
 // =====================================================
 const books = [
   // ----- Books with a written review -----
+   { title: "First",
+    author: "Ali Hazelwood",
+    genre: "Romantasy",
+    pages: 136,
+    rating: 5,
+    finished: "2026-11-27",
+    summary: `This is a 5-star read for me! I've been looking for a book like this for weeks. I searched on my own, put AI to work recommending fantasy and sci-fi books with arranged marriages and spice, and somehow ended up finding exactly what I wanted in Ali Hazelwood's work once again. It was original, it was spicy, and Ali Hazelwood just writes yearning men so well. Her MMCs are confident without being insufferable, and even when the spicy scenes aren't necessarily the most explicit, she still manages to make them feel incredibly hot through her writing.`,
+   spoilers: `P.S. I absolutely loved the moment when he sees her black eye.`
+   },
+  
   { title: "Cruel Winter with You",
     author: "Ali Hazelwood",
     genre: "Romance",
     pages: 72,
     rating: 4,
     finished: "2026-11-25",
-    summary: 'Ali Hazelwood did it again, exactly what I was looking for. Cozy winter with a little bit of spice. Man written by woman... I loved that Marc was younger than Jamie. Thank you for this winter time read!',
-   },
+    summary: `Ali Hazelwood did it again, exactly what I was looking for. Cozy winter with a little bit of spice. Man written by woman... I loved that Marc was younger than Jamie. Thank you for this winter time read!`,
+      },
    {
     title: "Rose in Chains",
     author: "Julie Soto",
