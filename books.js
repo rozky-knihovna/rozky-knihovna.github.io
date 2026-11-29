@@ -17,6 +17,14 @@
 // =====================================================
 const books = [
   // ----- Books with a written review -----
+  { title: "Cruel Winter with You",
+    author: "Ali Hazelwood",
+    genre: "Romance",
+    pages: 72,
+    rating: 4,
+    finished: "2026-11-25",
+    summary: 'Ali Hazelwood did it again, exactly what I was looking for. Cozy winter with a little bit of spice. Man written by woman... I loved that Marc was younger than Jamie. Thank you for this winter time read!',
+   },
    {
     title: "Rose in Chains",
     author: "Julie Soto",
