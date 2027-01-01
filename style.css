@@ -161,6 +161,13 @@ section, .site-footer {
   font-size: 1.1rem;
 }
 
+.hero .hero-link { margin: 0.5rem 0 0.5rem; }
+.hero .hero-link a {
+  color: var(--gold);
+  text-underline-offset: 4px;
+}
+.hero .hero-link a:hover { color: var(--ivory); }
+
 .button {
   display: inline-block;
   margin-top: 0.75rem;
