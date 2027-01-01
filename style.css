@@ -387,6 +387,12 @@ section, .site-footer {
   color: var(--merlot);
 }
 
+/* stars under the arch: upright and in the same colour as the book title */
+.garden-tooltip .stars {
+  font-style: normal;
+  color: var(--merlot);
+}
+
 /* ===== Small reading goal on the right ===== */
 .goal-mini {
   position: fixed;
