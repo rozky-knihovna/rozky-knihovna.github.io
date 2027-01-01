@@ -324,8 +324,8 @@ function drawGarden(box, year, goal, delay) {
       inner.appendChild(make("circle", { class: "heart", r: 3.4 }));
       bloom.appendChild(inner);
       const show = () => {
-        tooltip.textContent =
-          `${book.title} · ${entry.date.length === 4 ? "přečteno v roce " + entry.date : "dočteno " + formatDate(entry.date)}`;
+        tooltip.innerHTML =
+          `${escapeHtml(book.title)} · ${stars(book.rating) || "bez hodnocení"}`;
       };
       bloom.addEventListener("click", show);
       bloom.addEventListener("focus", show);
