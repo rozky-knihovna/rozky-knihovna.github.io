@@ -17,6 +17,15 @@
 // =====================================================
 const books = [
   // ----- Books with a written review -----
+  { title: "A Married Little Christmas",
+    author: "Abby Jimenez",
+    genre: "Romance",
+    pages: 259,
+    rating: 3,
+    finished: "2026-12-7",
+    summary: `I’m sorry. Even though I love Abby Jimenez and her writing this was not exactly my cup of tea. Getting back together with your ex, and the last story was just really too good to be true.`,
+      },
+  
    { title: "First",
     author: "Ali Hazelwood",
     genre: "Romantasy",
