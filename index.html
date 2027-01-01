@@ -1,27 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BookWorm – book reviews</title>
-  <meta name="description" content="Rosie's reviews of the books she has read.">
+  <title>Rózčina knihovna – recenze knih</title>
+  <meta name="description" content="Rosie píše recenze knih, které přečetla.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 
   <header class="site-header">
-    <a href="#home" class="logo">BookWorm</a>
+    <a href="#home" class="logo">Rózčina knihovna</a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" class="menu">
-      <a href="#home">Home</a>
-      <a href="#about">About me</a>
+      <a href="#home">Domů</a>
+      <a href="#about">O mně</a>
       <a href="#goal">Reading goal</a>
-      <a href="#reviews">Books</a>
-      <a href="#plans">Plans</a>
-      <a href="#contact">Contact</a>
+      <a href="#reviews">Knihy</a>
+      <a href="#plans">Plány</a>
+      <a href="#contact">Kontakt</a>
     </nav>
   </header>
 
@@ -29,22 +31,22 @@
     <div class="band band-velvet">
       <section id="home" class="hero">
         <div class="hero-text">
-          <h1>Books I have read, and what I think of them</h1>
-          <p>Honest reviews of fantasy, romance and everything in between: what I loved, what I didn't, and who should read it.</p>
-          <a href="#reviews" class="button">See my books</a>
+          <h1>Knihy, které jsem přečetla, a co si o nich myslím</h1>
+          <p>Upřímné recenze fantasy, romantiky a všeho mezi tím: co jsem milovala, co ne a komu bych knihu doporučila.</p>
+          <a href="#reviews" class="button">Moje knihy</a>
         </div>
         <figure class="portrait">
-          <img src="roise.jpg" alt="Rosie looking at the shelves in a bookshop" width="720" height="960">
+          <img src="roise.jpg" alt="Rosie si v knihkupectví prohlíží police s knihami" width="720" height="960">
         </figure>
       </section>
     </div>
 
     <div class="band band-blush">
       <section id="about" class="about">
-        <h2>About me</h2>
-        <p>Hello, my name is Rosie, and welcome to my book reviews! I've loved books since I was very young. I didn't have many friends, so I spent all my time in the library. Now I'd love to connect with more people who love books.</p>
+        <h2>O mně</h2>
+        <p>Ahoj, jmenuji se Rosie a vítej u mých recenzí knih! Knihy miluju už od malička. Neměla jsem moc kamarádů, a tak jsem všechen čas trávila v knihovně. Teď bych se moc ráda seznámila s dalšími lidmi, kteří milují knihy.</p>
         <p class="signature">Rosie</p>
-        <p class="about-link">Follow what I'm reading on <a href="https://www.goodreads.com/user/show/40000853-rosie">Goodreads</a>.</p>
+        <p class="about-link">Co právě čtu, najdeš na <a href="https://www.goodreads.com/user/show/40000853-rosie">Goodreads</a>.</p>
       </section>
     </div>
 
@@ -52,35 +54,35 @@
       <section id="goal" class="challenge">
         <h2>Reading goal</h2>
         <div class="gardens" id="gardens"></div>
-        <p class="garden-hint">Every flower is a book I finished that year. Tap one to see which.</p>
+        <p class="garden-hint">Každá kytička je kniha, kterou jsem ten rok dočetla. Klepni na ni a uvidíš, která to je.</p>
       </section>
     </div>
 
     <section id="reviews" class="reviews">
-      <h2>Books I've read</h2>
+      <h2>Knihy, které jsem přečetla</h2>
 
       <div class="controls">
         <label>
-          Search
-          <input type="search" id="search" placeholder="Title or author">
+          Hledat
+          <input type="search" id="search" placeholder="Název nebo autor">
         </label>
         <label>
-          Genre
+          Žánr
           <select id="genre-filter">
-            <option value="">All genres</option>
+            <option value="">Všechny žánry</option>
           </select>
         </label>
         <label>
-          Sort by
+          Řadit
           <select id="sort">
-            <option value="newest">Newest</option>
-            <option value="rating">Highest rated</option>
-            <option value="title">Title</option>
+            <option value="newest">Nejnovější</option>
+            <option value="rating">Nejlépe hodnocené</option>
+            <option value="title">Podle názvu</option>
           </select>
         </label>
         <label class="checkbox">
           <input type="checkbox" id="only-reviews">
-          Only written reviews
+          Jen s recenzí
         </label>
       </div>
 
@@ -89,28 +91,28 @@
     </section>
 
     <section id="plans" class="plans">
-      <h2>Plans</h2>
-      <p>BookWorm is just getting started. Coming next:</p>
+      <h2>Plány</h2>
+      <p>Rózčina knihovna teprve začíná. Co chystám dál:</p>
       <ul>
-        <li>Book recommendations ("if you liked this one, try that one")</li>
-        <li>"Currently reading" and "want to read" lists</li>
-        <li>An online book club with a book of the month</li>
+        <li>Doporučení knih („když se ti líbila tahle, zkus tuhle“)</li>
+        <li>Seznamy „právě čtu“ a „chci si přečíst“</li>
+        <li>Online čtenářský klub s knihou měsíce</li>
       </ul>
     </section>
   </main>
 
   <footer id="contact" class="band band-sage">
     <div class="site-footer">
-      <h2>Contact</h2>
-      <p>Written by Rosie · <a href="https://www.goodreads.com/user/show/40000853-rosie">Goodreads</a> · <a href="https://github.com/HavrdovaRozalie">GitHub</a></p>
-      <p class="copyright">© <span id="year"></span> BookWorm</p>
+      <h2>Kontakt</h2>
+      <p>Píše Rosie · <a href="https://www.goodreads.com/user/show/40000853-rosie">Goodreads</a> · <a href="https://github.com/HavrdovaRozalie">GitHub</a></p>
+      <p class="copyright">© <span id="year"></span> Rózčina knihovna</p>
     </div>
   </footer>
 
-  <!-- Small reading goal that stays on the right while scrolling -->
+  <!-- Malý cíl čtení, který zůstává vpravo při posouvání -->
   <a class="goal-mini" id="goal-mini" href="#goal" hidden></a>
 
-  <script src="books.js?v=10"></script>
-  <script src="script.js?v=10"></script>
+  <script src="books.js?v=11"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>

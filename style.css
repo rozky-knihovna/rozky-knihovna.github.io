@@ -717,6 +717,11 @@ section, .site-footer {
   .controls .checkbox { width: auto; }
   .controls .checkbox input { width: 1.15rem; }
 
+  /* stars and date may wrap onto two lines on narrow phones */
+  .book-info { flex-wrap: wrap; gap: 0.2rem 1rem; white-space: normal; }
+  .book-info .stars { font-size: 1.7rem; white-space: nowrap; }
+  .book-info .date { white-space: nowrap; }
+
   /* small reading goal becomes a little badge in the corner */
   .goal-mini {
     top: auto;
@@ -730,7 +735,7 @@ section, .site-footer {
   .goal-mini svg { width: 36px; }
   .mini-count { font-size: 1.7rem; margin-top: 0.2rem; }
   .mini-goal { font-size: 1rem; }
-  .mini-label { font-size: 0.7rem; white-space: nowrap; }
+  .mini-label { font-size: 0.7rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

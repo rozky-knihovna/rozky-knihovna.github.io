@@ -1,25 +1,28 @@
 // =====================================================
-//  BOOKS
-//  Every book I've read. Books with a "summary" get a
-//  full review card; the others show stars and date.
+//  KNIHY
+//  Všechny knihy, které jsem přečetla. Knihy se "summary"
+//  mají celou recenzi, ostatní jen hvězdičky a datum.
 //
-//  To add a book, copy one { ... } block, paste it into
-//  the list (separated by a comma) and change the texts.
-//  - Dates are written as "YYYY-MM-DD", or just "2026"
-//    if you only know the year ("" if unknown).
-//  - Read a book again? Add rereads: ["2026-05-01"]
-//    (or rereads: ["2026"]) and it counts for that year.
-//  - rating is 1–5, half stars allowed like 3.5 (0 = not rated).
-//  - Long texts go between backticks `like this` and can
-//    have several paragraphs (leave an empty line between).
-//  - Anything in "spoilers" is hidden behind a
-//    "Show spoilers" button.
+//  Novou knihu přidáš tak, že zkopíruješ jeden blok { ... },
+//  vložíš ho do seznamu (oddělený čárkou) a přepíšeš texty.
+//  - Datum piš jako "RRRR-MM-DD", nebo jen "2026",
+//    když znáš jen rok ("" když nevíš).
+//  - Čteš knihu znovu? Přidej rereads: ["2026-05-01"]
+//    (nebo rereads: ["2026"]) a započítá se do toho roku.
+//  - rating je 1–5, jde i půl hvězdičky, třeba 3.5 (0 = bez hodnocení).
+//  - Žánry: Fantasy, Romantasy, Romantika, Beletrie, Klasika,
+//    Sci-fi, Detektivky a thrillery, Horor, Historický román,
+//    Současná literatura, Literatura faktu, Poezie, Humor
+//  - Delší texty piš mezi zpětné apostrofy `takhle` a můžou
+//    mít víc odstavců (mezi nimi nech prázdný řádek).
+//  - Všechno ve "spoilers" se schová pod tlačítko
+//    "Zobrazit spoilery".
 // =====================================================
 const books = [
   // ----- Books with a written review -----
   { title: "A Married Little Christmas",
     author: "Abby Jimenez",
-    genre: "Romance",
+    genre: "Romantika",
     pages: 259,
     rating: 3.5,
     finished: "2026-12-07",
@@ -38,7 +41,7 @@ const books = [
   
   { title: "Cruel Winter with You",
     author: "Ali Hazelwood",
-    genre: "Romance",
+    genre: "Romantika",
     pages: 72,
     rating: 4,
     finished: "2026-11-25",
@@ -69,7 +72,7 @@ I almost wonder whether I would have enjoyed the character dynamics more if I ha
   {
     title: "The Night We Met",
     author: "Abby Jimenez",
-    genre: "Romance",
+    genre: "Romantika",
     pages: 400,
     rating: 5,
     finished: "2026-08-28",
@@ -155,7 +158,7 @@ I might actually change my rating to 3 but I desperately want it to be a 5 star 
   {
     title: "Say You'll Remember Me",
     author: "Abby Jimenez",
-    genre: "Romance",
+    genre: "Romantika",
     pages: 368,
     rating: 4,
     finished: "2026-02-21",
@@ -178,7 +181,7 @@ What I love about Abby is that she writes things that are genuinely funny, not j
   {
     title: "Leave Me Behind",
     author: "K.M. Moronova",
-    genre: "Romance",
+    genre: "Romantika",
     pages: 464,
     rating: 1,
     finished: "2026-01-23",
@@ -208,7 +211,7 @@ I wonder about contraception when Oraye and Raihn had sex. Wouldn’t Oraye be p
   {
     title: "Human Acts",
     author: "Han Kang",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     pages: 218,
     rating: 5,
     finished: "2024-12-22",
@@ -217,7 +220,7 @@ I wonder about contraception when Oraye and Raihn had sex. Wouldn’t Oraye be p
   {
     title: "The Years",
     author: "Annie Ernaux",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     pages: 240,
     rating: 4,
     finished: "2024-12-20",
@@ -228,7 +231,7 @@ I tak se mi ale velmi líbilo retrospektivní vyprávění v knize. Velmi zajím
   {
     title: "Love on the Brain",
     author: "Ali Hazelwood",
-    genre: "Romance",
+    genre: "Romantika",
     pages: 368,
     rating: 3,
     finished: "2024-09-16",
@@ -237,7 +240,7 @@ I tak se mi ale velmi líbilo retrospektivní vyprávění v knize. Velmi zajím
   {
     title: "Yours Truly",
     author: "Abby Jimenez",
-    genre: "Romance",
+    genre: "Romantika",
     pages: 398,
     rating: 4,
     finished: "2024-09-12",
@@ -246,7 +249,7 @@ I tak se mi ale velmi líbilo retrospektivní vyprávění v knize. Velmi zajím
   {
     title: "The Friend Zone",
     author: "Abby Jimenez",
-    genre: "Romance",
+    genre: "Romantika",
     pages: 372,
     rating: 5,
     finished: "2024-08-06",
@@ -255,7 +258,7 @@ I tak se mi ale velmi líbilo retrospektivní vyprávění v knize. Velmi zajím
   {
     title: "The Bodyguard",
     author: "Katherine Center",
-    genre: "Romance",
+    genre: "Romantika",
     pages: 302,
     rating: 3,
     finished: "2024-07-30",
@@ -264,7 +267,7 @@ I tak se mi ale velmi líbilo retrospektivní vyprávění v knize. Velmi zajím
   {
     title: "Icebreaker",
     author: "Hannah Grace",
-    genre: "Romance",
+    genre: "Romantika",
     pages: 447,
     rating: 5,
     finished: "2022-11-12",
@@ -279,7 +282,7 @@ Btw the epilogue felt little too good to be true…`
   {
     title: "The Secret History",
     author: "Donna Tartt",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     pages: 559,
     rating: 4,
     finished: "2024-03-15",
@@ -294,7 +297,7 @@ The characters are really well written.`
   {
     title: "Bride",
     author: "Ali Hazelwood",
-    genre: "Romance",
+    genre: "Romantika",
     pages: 410,
     rating: 3,
     finished: "2024-02-11",
@@ -326,7 +329,7 @@ Some scenes were too brutal for me.`
   {
     title: "Book Lovers",
     author: "Emily Henry",
-    genre: "Romance",
+    genre: "Romantika",
     pages: 377,
     rating: 5,
     finished: "2024-01-03",
@@ -337,7 +340,7 @@ The sex scenes are not my fav. I had problems with imagining the positions the c
   {
     title: "All About Love: New Visions",
     author: "bell hooks",
-    genre: "Non-fiction",
+    genre: "Literatura faktu",
     pages: 240,
     rating: 3,
     finished: "2023-12-13",
@@ -346,7 +349,7 @@ The sex scenes are not my fav. I had problems with imagining the positions the c
   {
     title: "Beautiful World, Where Are You",
     author: "Sally Rooney",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     pages: 337,
     rating: 5,
     finished: "2023-11-09",
@@ -361,7 +364,7 @@ This is my favourite book by Sally Rooney 💕`
   {
     title: "Everyone in This Room Will Someday Be Dead",
     author: "Emily R. Austin",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     pages: 256,
     rating: 5,
     finished: "2023-10-13",
@@ -370,7 +373,7 @@ This is my favourite book by Sally Rooney 💕`
   {
     title: "Bunny",
     author: "Mona Awad",
-    genre: "Horror",
+    genre: "Horor",
     pages: 307,
     rating: 3,
     finished: "2023-10-10",
@@ -391,7 +394,7 @@ And I wasn’t creeped out by any of it. I didn’t find it scary at all. Maybe 
   {
     title: "My Year of Rest and Relaxation",
     author: "Ottessa Moshfegh",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     pages: 289,
     rating: 4,
     finished: "2022-12-31",
@@ -407,7 +410,7 @@ This book was full of great insights about life but Reva seems to be the greates
   {
     title: "Neon Gods",
     author: "Katee Robert",
-    genre: "Romance",
+    genre: "Romantika",
     pages: 380,
     rating: 1,
     finished: "2022-12-02",
@@ -420,9 +423,9 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
 
   // ----- Books with only a rating -----
   {
-    title: "Terrible",
+    title: "Strašná",
     author: "Nina Špitálníková",
-    genre: "Non-fiction",
+    genre: "Literatura faktu",
     rating: 5,
     finished: "2026-12-30"
   },
@@ -441,30 +444,30 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
     finished: "2026-12-24"
   },
   {
-    title: "White Water",
+    title: "Bílá Voda",
     author: "Kateřina Tučková",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 3.5,
     finished: "2026-12-17"
   },
   {
-    title: "I Am Hunger",
+    title: "Já jsem hlad",
     author: "Petra Dvořáková",
-    genre: "Non-fiction",
+    genre: "Literatura faktu",
     rating: 0,
     finished: "2026"
   },
   {
     title: "Games: A Love Story",
     author: "Anna Maria Volkova",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 3,
     finished: "2026-10-13"
   },
   {
     title: "The Help",
     author: "Kathryn Stockett",
-    genre: "Historical fiction",
+    genre: "Historický román",
     rating: 5,
     finished: "2026-10-06"
   },
@@ -478,70 +481,70 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Hot for Slayer",
     author: "Ali Hazelwood",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 2,
     finished: "2026-09-10"
   },
   {
     title: "Two Can Play",
     author: "Ali Hazelwood",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 1.5,
     finished: "2026-09-24"
   },
   {
     title: "Deep End",
     author: "Ali Hazelwood",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 2,
     finished: "2025-12-31"
   },
   {
     title: "Below Zero",
     author: "Ali Hazelwood",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 4,
     finished: "2026-09-06"
   },
   {
     title: "Stuck with You",
     author: "Ali Hazelwood",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 4,
     finished: "2026-09-05"
   },
   {
     title: "Under One Roof",
     author: "Ali Hazelwood",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 4,
     finished: "2026-09-03"
   },
   {
     title: "The Fall Risk",
     author: "Abby Jimenez",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 5,
     finished: "2026-09-02"
   },
   {
     title: "Worst Wingman Ever",
     author: "Abby Jimenez",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 5,
     finished: "2026-08-31"
   },
   {
     title: "The Situationship",
     author: "Abby Jimenez",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 4,
     finished: "2026-08-30"
   },
   {
     title: "Part of Your World",
     author: "Abby Jimenez",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 5,
     finished: "2024-08-25",
     rereads: ["2026"]
@@ -561,9 +564,9 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
     finished: "2026-08-22"
   },
   {
-    title: "The Death of the Beautiful Roebucks",
+    title: "Smrt krásných srnců",
     author: "Ota Pavel",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 4,
     finished: ""
   },
@@ -592,14 +595,14 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Boule de Suif",
     author: "Guy de Maupassant",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 3,
     finished: ""
   },
   {
     title: "One Child",
     author: "Torey L. Hayden",
-    genre: "Non-fiction",
+    genre: "Literatura faktu",
     rating: 4,
     finished: "2026-01-04"
   },
@@ -611,30 +614,30 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
     finished: ""
   },
   {
-    title: "Zelary",
+    title: "Želary",
     author: "Květa Legátová",
-    genre: "Historical fiction",
+    genre: "Historický román",
     rating: 5,
     finished: "2025-12-29"
   },
   {
-    title: "Joza's Hanule",
+    title: "Jozova Hanule",
     author: "Květa Legátová",
-    genre: "Historical fiction",
+    genre: "Historický román",
     rating: 5,
     finished: "2025-12-29"
   },
   {
     title: "Mate",
     author: "Ali Hazelwood",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 4,
     finished: "2025-12-29"
   },
   {
-    title: "The Last Goddess",
+    title: "Žítkovské bohyně",
     author: "Kateřina Tučková",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 5,
     finished: "2025-11-02"
   },
@@ -648,28 +651,28 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Sunrise on the Reaping",
     author: "Suzanne Collins",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 3,
     finished: "2025-08-01"
   },
   {
     title: "Better Than the Movies",
     author: "Lynn Painter",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 2,
     finished: "2025-06-29"
   },
   {
     title: "Happy Place",
     author: "Emily Henry",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 3,
     finished: "2025-04-02"
   },
   {
     title: "Life’s Too Short",
     author: "Abby Jimenez",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 4,
     finished: "2024-12-01"
   },
@@ -683,63 +686,63 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Not in Love",
     author: "Ali Hazelwood",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 3,
     finished: "2025-02-12"
   },
   {
     title: "The Happy Ever After Playlist",
     author: "Abby Jimenez",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 4,
     finished: "2025-02-01"
   },
   {
     title: "Intermezzo",
     author: "Sally Rooney",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 5,
     finished: "2025-01-26"
   },
   {
     title: "It Happened One Summer",
     author: "Tessa Bailey",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 2,
     finished: "2024-12-18"
   },
   {
     title: "Mansfield Park",
     author: "Jane Austen",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 2,
     finished: ""
   },
   {
     title: "Love, Theoretically",
     author: "Ali Hazelwood",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 4,
     finished: "2024-11-18"
   },
   {
-    title: "Bodies",
+    title: "Těla",
     author: "Klára Vlasáková",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 5,
     finished: "2024-10-10"
   },
   {
     title: "Just for the Summer",
     author: "Abby Jimenez",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 4,
     finished: "2024-09-27"
   },
   {
     title: "Check & Mate",
     author: "Ali Hazelwood",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 5,
     finished: "2024-08-11",
     rereads: ["2026"]
@@ -747,14 +750,14 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Funny Story",
     author: "Emily Henry",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 4,
     finished: "2024-07-24"
   },
   {
     title: "Carrie Soto Is Back",
     author: "Taylor Jenkins Reid",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 5,
     finished: "2024-07-06"
   },
@@ -768,91 +771,91 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "The Kiss Quotient",
     author: "Helen Hoang",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 4,
     finished: "2024-06-28"
   },
   {
     title: "Blue Sisters",
     author: "Coco Mellors",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 4,
     finished: "2024-06-26"
   },
   {
     title: "One True Loves",
     author: "Taylor Jenkins Reid",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 4,
     finished: "2024-06-23"
   },
   {
     title: "In a New York Minute",
     author: "Kate Spencer",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 3,
     finished: "2024-06-22"
   },
   {
     title: "The Vanishing Half",
     author: "Brit Bennett",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 5,
     finished: "2024-05-04"
   },
   {
     title: "The Deal",
     author: "Elle Kennedy",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 3,
     finished: "2024-04-13"
   },
   {
     title: "Cleopatra and Frankenstein",
     author: "Coco Mellors",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 5,
     finished: "2024-04-04"
   },
   {
     title: "Beach Read",
     author: "Emily Henry",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 3,
     finished: "2024-03-21"
   },
   {
     title: "People We Meet on Vacation",
     author: "Emily Henry",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 4,
     finished: "2024-02-25"
   },
   {
     title: "Letters to the Lost",
     author: "Brigid Kemmerer",
-    genre: "Contemporary",
+    genre: "Současná literatura",
     rating: 2,
     finished: "2023-02-04"
   },
   {
     title: "Bared to You",
     author: "Sylvia Day",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 2,
     finished: "2024-01-15"
   },
   {
     title: "Thunderhead",
     author: "Neal Shusterman",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 5,
     finished: "2023-12-28"
   },
   {
     title: "Frankenstein",
     author: "Mary Wollstonecraft Shelley",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 3,
     finished: "2023-12-10"
   },
@@ -873,28 +876,28 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Mockingjay",
     author: "Suzanne Collins",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 5,
     finished: ""
   },
   {
-    title: "The Rift",
+    title: "Trhlina",
     author: "Jozef Karika",
-    genre: "Horror",
+    genre: "Horor",
     rating: 4,
     finished: "2023-10-29"
   },
   {
     title: "Collide",
     author: "Bal Khabra",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 5,
     finished: "2023-10-22"
   },
   {
-    title: "Northern Girl",
+    title: "Severka",
     author: "Nina Špitálníková",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 5,
     finished: "2023-10-06"
   },
@@ -908,7 +911,7 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "The Handmaid’s Tale",
     author: "Margaret Atwood",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 5,
     finished: "2023-09-24"
   },
@@ -922,28 +925,28 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "The Midnight Library",
     author: "Matt Haig",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 5,
     finished: "2023-09-02"
   },
   {
-    title: "Between Two Kims",
+    title: "Mezi dvěma Kimy",
     author: "Nina Špitálníková",
-    genre: "Non-fiction",
+    genre: "Literatura faktu",
     rating: 4,
     finished: "2023-08-24"
   },
   {
     title: "The Spanish Love Deception",
     author: "Elena Armas",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 3,
     finished: "2023-08-16"
   },
   {
     title: "A Good Girl's Guide to Murder",
     author: "Holly Jackson",
-    genre: "Mystery & thriller",
+    genre: "Detektivky a thrillery",
     rating: 4,
     finished: "2023-07-29"
   },
@@ -971,35 +974,35 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "The Seven Husbands of Evelyn Hugo",
     author: "Taylor Jenkins Reid",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 5,
     finished: "2023-06-27"
   },
   {
     title: "The Woman in the Mirror",
     author: "Éric-Emmanuel Schmitt",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 2,
     finished: ""
   },
   {
     title: "The Love Hypothesis",
     author: "Ali Hazelwood",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 5,
     finished: "2023-05-04"
   },
   {
     title: "The Inheritance Games",
     author: "Jennifer Lynn Barnes",
-    genre: "Mystery & thriller",
+    genre: "Detektivky a thrillery",
     rating: 3,
     finished: "2023-03-13"
   },
   {
     title: "Malibu Rising",
     author: "Taylor Jenkins Reid",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 4,
     finished: "2023-02-28"
   },
@@ -1018,9 +1021,9 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
     finished: "2016-02-19"
   },
   {
-    title: "North Korean Diaries",
+    title: "Deníky ze Severní Koreje",
     author: "Nina Špitálníková",
-    genre: "Non-fiction",
+    genre: "Literatura faktu",
     rating: 5,
     finished: "2022-12-21"
   },
@@ -1041,7 +1044,7 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Daisy Jones & The Six",
     author: "Taylor Jenkins Reid",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 5,
     finished: "2022-10-30"
   },
@@ -1055,98 +1058,98 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Ugly Love",
     author: "Colleen Hoover",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 3,
     finished: "2021-08-25"
   },
   {
     title: "November 9",
     author: "Colleen Hoover",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 3,
     finished: "2022-01-28"
   },
   {
     title: "Verity",
     author: "Colleen Hoover",
-    genre: "Mystery & thriller",
+    genre: "Detektivky a thrillery",
     rating: 5,
     finished: "2021-08-31"
   },
   {
     title: "It Ends with Us",
     author: "Colleen Hoover",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 4,
     finished: "2021-08-23"
   },
   {
     title: "Regretting You",
     author: "Colleen Hoover",
-    genre: "Contemporary",
+    genre: "Současná literatura",
     rating: 4,
     finished: "2021-12-03"
   },
   {
-    title: "Testimonies of Life in North Korea",
+    title: "Svědectví o životě v KLDR",
     author: "Nina Špitálníková",
-    genre: "Non-fiction",
+    genre: "Literatura faktu",
     rating: 5,
     finished: "2022-10-26"
   },
   {
     title: "Forced Bonds",
     author: "J. Bree",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 3,
     finished: "2022-10-26"
   },
   {
     title: "Ice Planet Barbarians",
     author: "Ruby Dixon",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 5,
     finished: "2022-02-15"
   },
   {
     title: "Your Dad Will Do",
     author: "Katee Robert",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 4,
     finished: "2021-07-01"
   },
   {
     title: "Dipped in Holly",
     author: "Dana Isaly",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 4,
     finished: "2021-11-01"
   },
   {
     title: "Blood Bonds",
     author: "J. Bree",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 5,
     finished: "2022-10-12"
   },
   {
     title: "Savage Bonds",
     author: "J. Bree",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 5,
     finished: "2022-10-09"
   },
   {
     title: "Broken Bonds",
     author: "J. Bree",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 5,
     finished: "2022-10-08"
   },
   {
     title: "Everything I Know About Love",
     author: "Dolly Alderton",
-    genre: "Non-fiction",
+    genre: "Literatura faktu",
     rating: 4,
     finished: "2022-09-28"
   },
@@ -1174,7 +1177,7 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Writers & Lovers",
     author: "Lily King",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 5,
     finished: "2022-07-31"
   },
@@ -1188,21 +1191,21 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "You Don't Know My Name",
     author: "Kristen Orlando",
-    genre: "Mystery & thriller",
+    genre: "Detektivky a thrillery",
     rating: 3,
     finished: ""
   },
   {
     title: "Conversations with Friends",
     author: "Sally Rooney",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 5,
     finished: "2022-06-20"
   },
   {
     title: "Blink Once",
     author: "Cylin Busby",
-    genre: "Horror",
+    genre: "Horor",
     rating: 5,
     finished: ""
   },
@@ -1223,7 +1226,7 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Fifty Shades Freed",
     author: "E.L. James",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 3,
     finished: ""
   },
@@ -1244,35 +1247,35 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Eleanor & Park",
     author: "Rainbow Rowell",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 2,
     finished: ""
   },
   {
     title: "Code Name Verity",
     author: "Elizabeth Wein",
-    genre: "Historical fiction",
+    genre: "Historický román",
     rating: 2,
     finished: ""
   },
   {
     title: "The Fault in Our Stars",
     author: "John Green",
-    genre: "Contemporary",
+    genre: "Současná literatura",
     rating: 5,
     finished: ""
   },
   {
     title: "Fifty Shades Darker",
     author: "E.L. James",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 3,
     finished: ""
   },
   {
     title: "Breathe",
     author: "Sarah Crossan",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 4,
     finished: ""
   },
@@ -1284,9 +1287,9 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
     finished: ""
   },
   {
-    title: "King Lávra",
+    title: "Král Lávra",
     author: "Karel Havlíček Borovský",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 2,
     finished: ""
   },
@@ -1300,35 +1303,35 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Gone Girl",
     author: "Gillian Flynn",
-    genre: "Mystery & thriller",
+    genre: "Detektivky a thrillery",
     rating: 5,
     finished: ""
   },
   {
     title: "Foreign Exchange",
     author: "Sophia Lowell",
-    genre: "Contemporary",
+    genre: "Současná literatura",
     rating: 1,
     finished: ""
   },
   {
     title: "The Beginning",
     author: "Sophia Lowell",
-    genre: "Contemporary",
+    genre: "Současná literatura",
     rating: 1,
     finished: ""
   },
   {
     title: "Trapped",
     author: "Michael Northrop",
-    genre: "Contemporary",
+    genre: "Současná literatura",
     rating: 1,
     finished: ""
   },
   {
     title: "The Lying Game",
     author: "Sara Shepard",
-    genre: "Mystery & thriller",
+    genre: "Detektivky a thrillery",
     rating: 2,
     finished: ""
   },
@@ -1368,9 +1371,9 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
     finished: ""
   },
   {
-    title: "The White Disease",
+    title: "Bílá nemoc",
     author: "Karel Čapek",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 1,
     finished: ""
   },
@@ -1391,7 +1394,7 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Catching Fire",
     author: "Suzanne Collins",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 5,
     finished: ""
   },
@@ -1412,7 +1415,7 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Summer at Camp",
     author: "Jen Calonita",
-    genre: "Contemporary",
+    genre: "Současná literatura",
     rating: 2,
     finished: ""
   },
@@ -1426,7 +1429,7 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "L.A. Candy",
     author: "Lauren Conrad",
-    genre: "Contemporary",
+    genre: "Současná literatura",
     rating: 2,
     finished: ""
   },
@@ -1440,49 +1443,49 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Oedipus Rex",
     author: "Sophocles",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 1,
     finished: ""
   },
   {
-    title: "A Bouquet",
+    title: "Kytice",
     author: "Karel Jaromír Erben",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 2,
     finished: ""
   },
   {
     title: "Killer",
     author: "Sara Shepard",
-    genre: "Mystery & thriller",
+    genre: "Detektivky a thrillery",
     rating: 3,
     finished: ""
   },
   {
     title: "Heartless",
     author: "Sara Shepard",
-    genre: "Mystery & thriller",
+    genre: "Detektivky a thrillery",
     rating: 3,
     finished: ""
   },
   {
     title: "R.U.R.",
     author: "Karel Čapek",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 3,
     finished: ""
   },
   {
     title: "Sense and Sensibility",
     author: "Jane Austen",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 3,
     finished: ""
   },
   {
     title: "The Hunger Games",
     author: "Suzanne Collins",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 5,
     finished: ""
   },
@@ -1494,30 +1497,30 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
     finished: ""
   },
   {
-    title: "Closely Watched Trains",
+    title: "Ostře sledované vlaky",
     author: "Bohumil Hrabal",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 3,
     finished: ""
   },
   {
     title: "Carrie",
     author: "Stephen King",
-    genre: "Horror",
+    genre: "Horor",
     rating: 3,
     finished: ""
   },
   {
-    title: "The Grandmother",
+    title: "Babička",
     author: "Božena Němcová",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 1,
     finished: ""
   },
   {
     title: "Lolita",
     author: "Vladimir Nabokov",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 3,
     finished: ""
   },
@@ -1531,14 +1534,14 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "How to Be a Little Sod",
     author: "Simon Brett",
-    genre: "Humour",
+    genre: "Humor",
     rating: 2,
     finished: ""
   },
   {
     title: "Pierre and Luce",
     author: "Romain Rolland",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 1,
     finished: ""
   },
@@ -1594,49 +1597,49 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Insurgent",
     author: "Veronica Roth",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 4,
     finished: ""
   },
   {
     title: "Looking for Alaska",
     author: "John Green",
-    genre: "Contemporary",
+    genre: "Současná literatura",
     rating: 5,
     finished: ""
   },
   {
     title: "The Great Gatsby",
     author: "F. Scott Fitzgerald",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 3,
     finished: ""
   },
   {
     title: "The Hostage",
     author: "Andrew Hall",
-    genre: "Mystery & thriller",
+    genre: "Detektivky a thrillery",
     rating: 2,
     finished: ""
   },
   {
-    title: "Black-Eyed Girl",
+    title: "Černooká",
     author: "Anna Musilová",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 2,
     finished: ""
   },
   {
     title: "Red, White & Royal Blue",
     author: "Casey McQuiston",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 5,
     finished: "2021-09-28"
   },
   {
     title: "All Your Perfects",
     author: "Colleen Hoover",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 4,
     finished: "2021-10-06"
   },
@@ -1671,14 +1674,14 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Tereza",
     author: "Ladislav Špaček",
-    genre: "Contemporary",
+    genre: "Současná literatura",
     rating: 2,
     finished: ""
   },
   {
     title: "Khomeini, Sade and Me",
     author: "Abnousse Shalmani",
-    genre: "Non-fiction",
+    genre: "Literatura faktu",
     rating: 5,
     finished: ""
   },
@@ -1692,14 +1695,14 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Big Little Lies",
     author: "Liane Moriarty",
-    genre: "Mystery & thriller",
+    genre: "Detektivky a thrillery",
     rating: 4,
     finished: ""
   },
   {
     title: "The Teenage Brain",
     author: "Frances E. Jensen",
-    genre: "Non-fiction",
+    genre: "Literatura faktu",
     rating: 4,
     finished: ""
   },
@@ -1720,7 +1723,7 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "The Fire Sermon",
     author: "Francesca Haig",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 4,
     finished: ""
   },
@@ -1741,7 +1744,7 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "The One",
     author: "Kiera Cass",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 3,
     finished: ""
   },
@@ -1755,28 +1758,28 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Red Sparrow",
     author: "Jason Matthews",
-    genre: "Mystery & thriller",
+    genre: "Detektivky a thrillery",
     rating: 3,
     finished: ""
   },
   {
     title: "Decompression",
     author: "Juli Zeh",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 1,
     finished: ""
   },
   {
     title: "This Song Will Save Your Life",
     author: "Leila Sales",
-    genre: "Contemporary",
+    genre: "Současná literatura",
     rating: 2,
     finished: ""
   },
   {
     title: "The Elite",
     author: "Kiera Cass",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 3,
     finished: ""
   },
@@ -1804,7 +1807,7 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Origin",
     author: "Jessica Khoury",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 2,
     finished: ""
   },
@@ -1816,9 +1819,9 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
     finished: ""
   },
   {
-    title: "Blues for a Crazy Girl",
+    title: "Blues pro bláznivou holku",
     author: "Václav Hrabě",
-    genre: "Poetry",
+    genre: "Poezie",
     rating: 3,
     finished: ""
   },
@@ -1832,28 +1835,28 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Fifty Shades of Grey",
     author: "E.L. James",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 4,
     finished: ""
   },
   {
     title: "Cinder",
     author: "Marissa Meyer",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 3,
     finished: ""
   },
   {
     title: "Allegiant",
     author: "Veronica Roth",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 4,
     finished: ""
   },
   {
     title: "The Selection",
     author: "Kiera Cass",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 4,
     finished: ""
   },
@@ -1865,16 +1868,16 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
     finished: ""
   },
   {
-    title: "Kiss of Immortality",
+    title: "Polibek nesmrtelnosti",
     author: "Alice Moon",
     genre: "Fantasy",
     rating: 1,
     finished: ""
   },
   {
-    title: "In the Castle and Below It, and Other Stories",
+    title: "V zámku a podzámčí a jiné povídky",
     author: "Božena Němcová",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 1,
     finished: ""
   },
@@ -1886,16 +1889,16 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
     finished: ""
   },
   {
-    title: "The Baptism of Saint Vladimir",
+    title: "Křest svatého Vladimíra",
     author: "Karel Havlíček Borovský",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 2,
     finished: ""
   },
   {
     title: "Blood Red Road",
     author: "Moira Young",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 1,
     finished: ""
   },
@@ -1909,14 +1912,14 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Summer Break",
     author: "Sophia Lowell",
-    genre: "Contemporary",
+    genre: "Současná literatura",
     rating: 1,
     finished: ""
   },
   {
     title: "The Purple Ribbon",
     author: "Kathleen Weise",
-    genre: "Historical fiction",
+    genre: "Historický román",
     rating: 1,
     finished: ""
   },
@@ -1930,7 +1933,7 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Legend",
     author: "Marie Lu",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 1,
     finished: ""
   },
@@ -1944,14 +1947,14 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Unhooking the Moon",
     author: "Gregory Hughes",
-    genre: "Contemporary",
+    genre: "Současná literatura",
     rating: 1,
     finished: ""
   },
   {
-    title: "The Bagpiper of Strakonice",
+    title: "Strakonický dudák",
     author: "Josef Kajetán Tyl",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 1,
     finished: ""
   },
@@ -1970,9 +1973,9 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
     finished: ""
   },
   {
-    title: "Shit's on Fire",
+    title: "Hovno hoří",
     author: "Petr Šabach",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 3,
     finished: ""
   },
@@ -1986,7 +1989,7 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "The Death Cure",
     author: "James Dashner",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 4,
     finished: ""
   },
@@ -2021,7 +2024,7 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Where She Went",
     author: "Gayle Forman",
-    genre: "Contemporary",
+    genre: "Současná literatura",
     rating: 3,
     finished: ""
   },
@@ -2042,7 +2045,7 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Matched",
     author: "Ally Condie",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 4,
     finished: ""
   },
@@ -2063,14 +2066,14 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Before I Fall",
     author: "Lauren Oliver",
-    genre: "Contemporary",
+    genre: "Současná literatura",
     rating: 5,
     finished: ""
   },
   {
     title: "What Alice Forgot",
     author: "Liane Moriarty",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 2,
     finished: ""
   },
@@ -2098,7 +2101,7 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "The Scorch Trials",
     author: "James Dashner",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 3,
     finished: ""
   },
@@ -2133,7 +2136,7 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "The Maze Runner",
     author: "James Dashner",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 3,
     finished: ""
   },
@@ -2154,7 +2157,7 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "The Silent Barricade and Other Stories",
     author: "Jan Drda",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 2,
     finished: ""
   },
@@ -2168,35 +2171,35 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "The Sweetness at the Bottom of the Pie",
     author: "Alan Bradley",
-    genre: "Mystery & thriller",
+    genre: "Detektivky a thrillery",
     rating: 2,
     finished: ""
   },
   {
-    title: "The Unbearable Lightness of Being",
+    title: "Nesnesitelná lehkost bytí",
     author: "Milan Kundera",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 2,
     finished: ""
   },
   {
     title: "Sophie's World",
     author: "Jostein Gaarder",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 2,
     finished: ""
   },
   {
     title: "If I Stay",
     author: "Gayle Forman",
-    genre: "Contemporary",
+    genre: "Současná literatura",
     rating: 4,
     finished: ""
   },
   {
     title: "Northanger Abbey",
     author: "Jane Austen",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 2,
     finished: ""
   },
@@ -2210,42 +2213,42 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Wicked",
     author: "Sara Shepard",
-    genre: "Mystery & thriller",
+    genre: "Detektivky a thrillery",
     rating: 2,
     finished: ""
   },
   {
-    title: "Capricious Summer",
+    title: "Rozmarné léto",
     author: "Vladislav Vančura",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 2,
     finished: ""
   },
   {
     title: "The Diary of a Young Girl",
     author: "Anne Frank",
-    genre: "Non-fiction",
+    genre: "Literatura faktu",
     rating: 2,
     finished: ""
   },
   {
     title: "Paper Towns",
     author: "John Green",
-    genre: "Contemporary",
+    genre: "Současná literatura",
     rating: 3,
     finished: ""
   },
   {
     title: "Emma",
     author: "Jane Austen",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 2,
     finished: ""
   },
   {
     title: "Romeo and Juliet",
     author: "William Shakespeare",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 2,
     finished: ""
   },
@@ -2259,21 +2262,21 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "All Quiet on the Western Front",
     author: "Erich Maria Remarque",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 2,
     finished: ""
   },
   {
     title: "Little Sod's Next Step",
     author: "Simon Brett",
-    genre: "Humour",
+    genre: "Humor",
     rating: 2,
     finished: ""
   },
   {
     title: "Persuasion",
     author: "Jane Austen",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 2,
     finished: ""
   },
@@ -2287,7 +2290,7 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Proud Budžes",
     author: "Irena Dousková",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 2,
     finished: ""
   },
@@ -2301,49 +2304,49 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Gulliver’s Travels",
     author: "Jonathan Swift",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 2,
     finished: ""
   },
   {
     title: "The Metamorphosis",
     author: "Franz Kafka",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 4,
     finished: ""
   },
   {
     title: "Animal Farm",
     author: "George Orwell",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 3,
     finished: ""
   },
   {
     title: "Flawless",
     author: "Sara Shepard",
-    genre: "Mystery & thriller",
+    genre: "Detektivky a thrillery",
     rating: 3,
     finished: ""
   },
   {
     title: "Pretty Little Liars",
     author: "Sara Shepard",
-    genre: "Mystery & thriller",
+    genre: "Detektivky a thrillery",
     rating: 3,
     finished: ""
   },
   {
     title: "Perfect",
     author: "Sara Shepard",
-    genre: "Mystery & thriller",
+    genre: "Detektivky a thrillery",
     rating: 3,
     finished: ""
   },
   {
     title: "Unbelievable",
     author: "Sara Shepard",
-    genre: "Mystery & thriller",
+    genre: "Detektivky a thrillery",
     rating: 3,
     finished: ""
   },
@@ -2357,7 +2360,7 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Nick & Norah's Infinite Playlist",
     author: "Rachel Cohn",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 3,
     finished: ""
   },
@@ -2369,16 +2372,16 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
     finished: ""
   },
   {
-    title: "The Cremator",
+    title: "Spalovač mrtvol",
     author: "Ladislav Fuks",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 3,
     finished: ""
   },
   {
     title: "May",
     author: "Karel Hynek Mácha",
-    genre: "Poetry",
+    genre: "Poezie",
     rating: 3,
     finished: ""
   },
@@ -2392,14 +2395,14 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "The Prom Queen",
     author: "R.L. Stine",
-    genre: "Horror",
+    genre: "Horor",
     rating: 3,
     finished: ""
   },
   {
     title: "The Stranger in the Mirror",
     author: "Lynn Beach",
-    genre: "Horror",
+    genre: "Horor",
     rating: 3,
     finished: ""
   },
@@ -2413,28 +2416,28 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "An Abundance of Katherines",
     author: "John Green",
-    genre: "Contemporary",
+    genre: "Současná literatura",
     rating: 3,
     finished: ""
   },
   {
     title: "Of Mice and Men",
     author: "John Steinbeck",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 3,
     finished: ""
   },
   {
-    title: "Tales from Two Pockets",
+    title: "Povídky z jedné kapsy",
     author: "Karel Čapek",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 3,
     finished: ""
   },
   {
     title: "Ice Planet Honeymoon: Vektal and Georgie",
     author: "Ruby Dixon",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 2,
     finished: "2022-02-16"
   },
@@ -2462,28 +2465,28 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "American Queen",
     author: "Sierra Simone",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 4,
     finished: "2022-01-20"
   },
   {
     title: "The Hating Game",
     author: "Sally Thorne",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 5,
     finished: "2022-01-06"
   },
   {
     title: "Normal People",
     author: "Sally Rooney",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 4,
     finished: "2022-01-01"
   },
   {
     title: "The Unbecoming of Mara Dyer",
     author: "Michelle Hodkin",
-    genre: "Horror",
+    genre: "Horor",
     rating: 4,
     finished: "2021-08-23"
   },
@@ -2525,7 +2528,7 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "After",
     author: "Anna Todd",
-    genre: "Romance",
+    genre: "Romantika",
     rating: 3,
     finished: ""
   },
@@ -2539,7 +2542,7 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Prodigy",
     author: "Marie Lu",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 5,
     finished: ""
   },
@@ -2553,7 +2556,7 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Pride and Prejudice",
     author: "Jane Austen",
-    genre: "Classics",
+    genre: "Klasika",
     rating: 5,
     finished: ""
   },
@@ -2567,21 +2570,21 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "I Know How the Air Tastes",
     author: "Maria Hirse",
-    genre: "Contemporary",
+    genre: "Současná literatura",
     rating: 5,
     finished: ""
   },
   {
     title: "Divergent",
     author: "Veronica Roth",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 5,
     finished: ""
   },
   {
     title: "She Is Not Invisible",
     author: "Marcus Sedgwick",
-    genre: "Mystery & thriller",
+    genre: "Detektivky a thrillery",
     rating: 5,
     finished: ""
   },
@@ -2602,28 +2605,28 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Zoo Station: The Story of Christiane F.",
     author: "Christiane V. Felscherinow",
-    genre: "Non-fiction",
+    genre: "Literatura faktu",
     rating: 5,
     finished: ""
   },
   {
-    title: "A Trifle: A Romance from the Age of Genetics",
+    title: "Maličkost",
     author: "Markéta Baňková",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 5,
     finished: ""
   },
   {
     title: "Reached",
     author: "Ally Condie",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 3,
     finished: ""
   },
   {
     title: "Crossed",
     author: "Ally Condie",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 3,
     finished: ""
   },
@@ -2637,21 +2640,21 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "I Am Malala",
     author: "Malala Yousafzai",
-    genre: "Non-fiction",
+    genre: "Literatura faktu",
     rating: 5,
     finished: ""
   },
   {
     title: "Apple Tree Yard",
     author: "Louise Doughty",
-    genre: "Mystery & thriller",
+    genre: "Detektivky a thrillery",
     rating: 5,
     finished: ""
   },
   {
     title: "Never Knowing",
     author: "Chevy Stevens",
-    genre: "Mystery & thriller",
+    genre: "Detektivky a thrillery",
     rating: 4,
     finished: ""
   },
@@ -2679,7 +2682,7 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "Colorless Tsukuru Tazaki and His Years of Pilgrimage",
     author: "Haruki Murakami",
-    genre: "Literary fiction",
+    genre: "Beletrie",
     rating: 5,
     finished: ""
   },
@@ -2693,42 +2696,42 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   {
     title: "The Last Time We Say Goodbye",
     author: "Cynthia Hand",
-    genre: "Contemporary",
+    genre: "Současná literatura",
     rating: 5,
     finished: ""
   },
   {
     title: "Panic",
     author: "Lauren Oliver",
-    genre: "Contemporary",
+    genre: "Současná literatura",
     rating: 5,
     finished: ""
   },
   {
     title: "Sharp Objects",
     author: "Gillian Flynn",
-    genre: "Mystery & thriller",
+    genre: "Detektivky a thrillery",
     rating: 5,
     finished: ""
   },
   {
     title: "Behind Closed Doors",
     author: "B.A. Paris",
-    genre: "Mystery & thriller",
+    genre: "Detektivky a thrillery",
     rating: 5,
     finished: ""
   },
   {
     title: "The Couple Next Door",
     author: "Shari Lapena",
-    genre: "Mystery & thriller",
+    genre: "Detektivky a thrillery",
     rating: 3,
     finished: ""
   },
   {
     title: "Scythe",
     author: "Neal Shusterman",
-    genre: "Science fiction",
+    genre: "Sci-fi",
     rating: 5,
     finished: ""
   },

@@ -1,11 +1,10 @@
 // =====================================================
-//  The list of books is in books.js.
+//  Seznam knih je v souboru books.js.
 //
-//  READING GOALS: how many books you want to read in
-//  each year. Every January, add a new line at the top,
-//  e.g.  2028: 40,
-//  Each year gets its own arch of flowers. A flower is
-//  every book in books.js finished (or reread) that year.
+//  CÍLE ČTENÍ: kolik knih chceš v kterém roce přečíst.
+//  Každý leden přidej nahoru nový řádek, třeba  2028: 40,
+//  Každý rok má svůj oblouk s kytičkami. Kytička je každá
+//  kniha z books.js dočtená (nebo znovu přečtená) v tom roce.
 // =====================================================
 const READING_GOALS = {
   2027: 36,
@@ -15,7 +14,7 @@ const CHALLENGE_YEAR = new Date().getFullYear();
 const READING_GOAL = READING_GOALS[CHALLENGE_YEAR] || 36;
 
 // =====================================================
-//  You don't need to change anything below this line
+//  Odsud dál už nic měnit nemusíš
 // =====================================================
 const list = document.getElementById("review-list");
 const search = document.getElementById("search");
@@ -25,7 +24,7 @@ const onlyReviews = document.getElementById("only-reviews");
 const count = document.getElementById("count");
 
 // Fill the genre menu with the genres used in the books
-const genres = [...new Set(books.map(b => b.genre))].sort((a, b) => a.localeCompare(b, "en"));
+const genres = [...new Set(books.map(b => b.genre))].sort((a, b) => a.localeCompare(b, "cs"));
 genres.forEach(g => {
   const option = document.createElement("option");
   option.value = g;
@@ -42,18 +41,18 @@ function stars(rating) {
   const full = Math.floor(rating);
   const half = rating - full >= 0.5;
   const empty = 5 - full - (half ? 1 : 0);
-  return `<span class="stars" aria-label="Rated ${rating} out of 5">${"★".repeat(full)}${half ? '<span class="half-star">☆</span>' : ""}${"☆".repeat(empty)}</span>`;
+  return `<span class="stars" aria-label="Hodnocení ${rating} z 5">${"★".repeat(full)}${half ? '<span class="half-star">☆</span>' : ""}${"☆".repeat(empty)}</span>`;
 }
 
 function formatDate(iso) {
   if (!iso) return "";
-  return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  return new Date(iso).toLocaleDateString("cs-CZ", { day: "numeric", month: "long", year: "numeric" });
 }
 
 // A date can be a full date "2026-08-31" or just a year "2026"
 function readLabel(d) {
   if (!d) return "";
-  return /^\d{4}$/.test(d) ? `Read in ${d}` : `Read ${formatDate(d)}`;
+  return /^\d{4}$/.test(d) ? `Přečteno v roce ${d}` : `Přečteno ${formatDate(d)}`;
 }
 
 // Every time a book was read: the first time and any rereads
@@ -67,7 +66,14 @@ function lastRead(b) {
 
 function rereadNote(b) {
   if (!b.rereads || !b.rereads.length) return "";
-  return ` · reread in ${b.rereads.map(d => d.slice(0, 4)).join(", ")}`;
+  return ` · znovu přečteno v roce ${b.rereads.map(d => d.slice(0, 4)).join(", ")}`;
+}
+
+// Czech plural: 1 kniha, 2–4 knihy, 5 a víc knih
+function czPlural(n, one, few, many) {
+  if (n === 1) return one;
+  if (n >= 2 && n <= 4) return few;
+  return many;
 }
 
 function escapeHtml(text) {
@@ -93,12 +99,12 @@ function section(heading, text) {
 function spoilerBox(b) {
   if (!b.spoilers || !b.spoilers.trim()) return "";
   const note = b.summary && b.summary.trim()
-    ? "The rest of this review contains spoilers."
-    : "This review contains spoilers.";
+    ? "Zbytek recenze obsahuje spoilery."
+    : "Tahle recenze obsahuje spoilery.";
   return `
     <div class="spoiler-box">
       <p class="spoiler-note">${note}</p>
-      <button class="spoiler-toggle" aria-expanded="false">Show spoilers</button>
+      <button class="spoiler-toggle" aria-expanded="false">Zobrazit spoilery</button>
       <div class="spoilers text" hidden>${paragraphs(b.spoilers)}</div>
     </div>`;
 }
@@ -116,18 +122,18 @@ function reviewRow(b) {
           ${stars(b.rating)}
           ${b.finished ? `<span class="date">${readLabel(b.finished)}</span>` : ""}
         </p>
-        <span class="open-hint">Read review</span>
+        <span class="open-hint">Přečíst recenzi</span>
       </summary>
       <div class="review-body">
         <p class="byline">
           <span class="avatar" aria-hidden="true"></span>
-          <span>Rosie's review</span>
-          ${b.pages ? `<span class="pages">· ${b.pages} pages</span>` : ""}
+          <span>Recenze od Rosie</span>
+          ${b.pages ? `<span class="pages">· ${b.pages} ${czPlural(b.pages, "strana", "strany", "stran")}</span>` : ""}
         </p>
         ${section("", b.summary)}
-        ${section("What I liked", b.liked)}
-        ${section("What I didn't like", b.disliked)}
-        ${section("Who should read it", b.recommend)}
+        ${section("Co se mi líbilo", b.liked)}
+        ${section("Co se mi nelíbilo", b.disliked)}
+        ${section("Komu bych ji doporučila", b.recommend)}
         ${spoilerBox(b)}
       </div>
     </details>`;
@@ -159,14 +165,14 @@ function render() {
   );
 
   if (sort.value === "rating") shown.sort((a, b) => (b.rating || 0) - (a.rating || 0));
-  else if (sort.value === "title") shown.sort((a, b) => a.title.localeCompare(b.title, "en"));
+  else if (sort.value === "title") shown.sort((a, b) => a.title.localeCompare(b.title, "cs"));
   else shown.sort((a, b) => lastRead(b).localeCompare(lastRead(a)));
 
   const reviewCount = shown.filter(hasReview).length;
-  count.textContent = `${shown.length} ${shown.length === 1 ? "book" : "books"}, ${reviewCount} with a written review`;
+  count.textContent = `${shown.length} ${czPlural(shown.length, "kniha", "knihy", "knih")}, z toho ${reviewCount} s recenzí`;
 
   if (shown.length === 0) {
-    list.innerHTML = `<p class="empty">No books match your search. Try a different title, author or genre.</p>`;
+    list.innerHTML = `<p class="empty">Žádná kniha neodpovídá hledání. Zkus jiný název, autora nebo žánr.</p>`;
     return;
   }
 
@@ -190,7 +196,7 @@ function drawGardens() {
   const switcher = document.createElement("div");
   switcher.className = "year-switch";
   switcher.setAttribute("role", "group");
-  switcher.setAttribute("aria-label", "Choose a year");
+  switcher.setAttribute("aria-label", "Vyber rok");
   holder.appendChild(switcher);
 
   const boxes = {};
@@ -257,18 +263,18 @@ function drawGarden(box, year, goal, delay) {
   box.querySelector(".garden-count").textContent = read;
   box.querySelector(".garden-goal").textContent =
     left > 0 && !isPast
-      ? `of ${goal} books read in ${year}\n${left} to go`
-      : `of ${goal} books read in ${year}`;
-  svg.setAttribute("aria-label", `${read} of ${goal} books read in ${year}`);
+      ? `z ${goal} knih v roce ${year}\nzbývá ${left}`
+      : `z ${goal} knih v roce ${year}`;
+  svg.setAttribute("aria-label", `${read} z ${goal} knih přečtených v roce ${year}`);
   const share = read / goal;
   let tale;
-  if (share >= 1) tale = "And she read happily ever after.";
-  else if (isPast) tale = "The story continues next year.";
-  else if (read === 0) tale = "Once upon a time, a reader opened her first book…";
-  else if (share < 0.25) tale = "The adventure has just begun.";
-  else if (share < 0.5) tale = "Deep in the enchanted forest.";
-  else if (share < 0.75) tale = "Halfway to the castle.";
-  else tale = "The castle towers are in sight.";
+  if (share >= 1) tale = "A četla šťastně až do smrti.";
+  else if (isPast) tale = "Příběh pokračuje dalším rokem.";
+  else if (read === 0) tale = "Bylo nebylo, jedna čtenářka otevřela první knihu…";
+  else if (share < 0.25) tale = "Dobrodružství teprve začíná.";
+  else if (share < 0.5) tale = "Hluboko v začarovaném lese.";
+  else if (share < 0.75) tale = "V půli cesty k zámku.";
+  else tale = "Věže zámku už jsou na dohled.";
   box.querySelector(".garden-tale").textContent = tale;
 
   // The arch-shaped vine
@@ -318,7 +324,7 @@ function drawGarden(box, year, goal, delay) {
       bloom.appendChild(inner);
       const show = () => {
         tooltip.textContent =
-          `${book.title} · ${entry.date.length === 4 ? "read in " + entry.date : "finished " + formatDate(entry.date)}`;
+          `${book.title} · ${entry.date.length === 4 ? "přečteno v roce " + entry.date : "dočteno " + formatDate(entry.date)}`;
       };
       bloom.addEventListener("click", show);
       bloom.addEventListener("focus", show);
@@ -351,7 +357,7 @@ function drawGoalMini() {
   if (!mini) return;
   const read = books.filter(b => readDates(b).some(d => d.startsWith(String(CHALLENGE_YEAR)))).length;
   const share = Math.min(read / READING_GOAL, 1);
-  mini.setAttribute("aria-label", `Reading goal: ${read} of ${READING_GOAL} books read in ${CHALLENGE_YEAR}`);
+  mini.setAttribute("aria-label", `Reading goal: ${read} z ${READING_GOAL} knih v roce ${CHALLENGE_YEAR}`);
   mini.innerHTML = `
     <svg viewBox="0 0 60 52" aria-hidden="true">
       <path class="mini-track" d="M8 50 V27 A22 22 0 0 1 52 27 V50" pathLength="100"/>
@@ -359,7 +365,7 @@ function drawGoalMini() {
             stroke-dasharray="${share * 100} 100"/>` : ""}
     </svg>
     <span class="mini-count">${read}<span class="mini-goal">/${READING_GOAL}</span></span>
-    <span class="mini-label">books in ${CHALLENGE_YEAR}</span>`;
+    <span class="mini-label">knih v roce ${CHALLENGE_YEAR}</span>`;
   mini.hidden = false;
 
   // Hide it while the top of the page or the big reading goal is on screen
@@ -382,7 +388,7 @@ list.addEventListener("click", event => {
   const open = spoilers.hidden;
   spoilers.hidden = !open;
   button.setAttribute("aria-expanded", open);
-  button.textContent = open ? "Hide spoilers" : "Show spoilers";
+  button.textContent = open ? "Skrýt spoilery" : "Zobrazit spoilery";
 });
 
 search.addEventListener("input", render);
