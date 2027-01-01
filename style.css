@@ -552,6 +552,14 @@ section, .site-footer {
   white-space: nowrap;
 }
 
+/* bigger stars in the book list */
+.book-info { align-items: center; }
+.book-info .stars {
+  font-size: 1.9rem;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
 @media (min-width: 701px) {
   .book-info .date { min-width: 11.5rem; text-align: right; }
 }

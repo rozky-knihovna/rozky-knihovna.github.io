@@ -354,8 +354,8 @@ function drawGoalMini() {
   mini.innerHTML = `
     <svg viewBox="0 0 60 52" aria-hidden="true">
       <path class="mini-track" d="M8 50 V27 A22 22 0 0 1 52 27 V50" pathLength="100"/>
-      <path class="mini-progress" d="M8 50 V27 A22 22 0 0 1 52 27 V50" pathLength="100"
-            stroke-dasharray="${share * 100} 100"/>
+      ${share > 0 ? `<path class="mini-progress" d="M8 50 V27 A22 22 0 0 1 52 27 V50" pathLength="100"
+            stroke-dasharray="${share * 100} 100"/>` : ""}
     </svg>
     <span class="mini-count">${read}<span class="mini-goal">/${READING_GOAL}</span></span>
     <span class="mini-label">books in ${CHALLENGE_YEAR}</span>`;
