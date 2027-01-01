@@ -226,24 +226,41 @@ section, .site-footer {
 
 .challenge h2::after { margin-left: auto; margin-right: auto; }
 
-/* one arch per year, side by side on a computer */
+/* one arch per year, switched with the year buttons */
 .gardens {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-  gap: 3rem 2.5rem;
-  margin-top: 2.5rem;
+  max-width: 580px;
+  margin: 2rem auto 0;
 }
 
-/* a single arch (only the current year) stays large and centred */
-.gardens:has(> .garden-year:only-child) { grid-template-columns: minmax(0, 580px); justify-content: center; }
+.year-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
 
-.garden-title {
-  margin: 0 0 1.75rem;
-  font-size: 1.9rem;
+.year-switch button {
+  padding: 0.35rem 1.1rem;
+  border: 1px solid var(--leaf-dark);
+  border-radius: 999px;
+  background: none;
+  color: var(--merlot);
+  font-family: var(--serif);
+  font-size: 1.3rem;
   font-weight: 600;
   font-variant-numeric: lining-nums;
-  color: var(--merlot);
+  cursor: pointer;
 }
+
+.year-switch button:hover { border-color: var(--wine); }
+
+.year-switch button[aria-pressed="true"] {
+  background: var(--merlot);
+  border-color: var(--merlot);
+  color: var(--ivory);
+}
+
+.garden-year[hidden] { display: none; }
 
 .garden {
   position: relative;

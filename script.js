@@ -174,7 +174,8 @@ function render() {
 }
 
 // ===== Reading goal: the enchanted gardens =====
-// One arch of flowers for each year in READING_GOALS, newest first.
+// One arch of flowers for each year in READING_GOALS. The buttons at the
+// top left switch between the years; this year is shown first.
 function drawGardens() {
   const holder = document.getElementById("gardens");
   if (!holder) return;
@@ -183,12 +184,26 @@ function drawGardens() {
     .filter(y => y <= CHALLENGE_YEAR)
     .sort((a, b) => b - a);
   if (!years.includes(CHALLENGE_YEAR)) years.unshift(CHALLENGE_YEAR);
-  years.forEach((year, index) => {
+
+  // year switcher
+  const switcher = document.createElement("div");
+  switcher.className = "year-switch";
+  switcher.setAttribute("role", "group");
+  switcher.setAttribute("aria-label", "Choose a year");
+  holder.appendChild(switcher);
+
+  const boxes = {};
+  years.forEach(year => {
     const goal = READING_GOALS[year] || READING_GOAL;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = year;
+    button.dataset.year = year;
+    switcher.appendChild(button);
+
     const box = document.createElement("div");
     box.className = "garden-year";
     box.innerHTML = `
-      <h3 class="garden-title"></h3>
       <div class="garden">
         <svg viewBox="0 0 600 450" role="img"></svg>
         <div class="garden-text">
@@ -199,8 +214,21 @@ function drawGardens() {
       </div>
       <p class="garden-tooltip" aria-live="polite"></p>`;
     holder.appendChild(box);
-    drawGarden(box, year, goal, index * 0.4);
+    drawGarden(box, year, goal, 0);
+    boxes[year] = box;
   });
+
+  function showYear(year) {
+    years.forEach(y => {
+      boxes[y].hidden = y !== year;
+      switcher.querySelector(`[data-year="${y}"]`).setAttribute("aria-pressed", String(y === year));
+    });
+  }
+  switcher.addEventListener("click", event => {
+    const button = event.target.closest("button[data-year]");
+    if (button) showYear(Number(button.dataset.year));
+  });
+  showYear(years[0]);
 }
 
 function drawGarden(box, year, goal, delay) {
@@ -225,8 +253,6 @@ function drawGarden(box, year, goal, delay) {
   const isPast = year < CHALLENGE_YEAR;
 
   // Text above and inside the arch
-  box.querySelector(".garden-title").textContent =
-    isPast ? (read >= goal ? `${year} · goal reached` : `${year}`) : `${year}`;
   box.querySelector(".garden-count").textContent = read;
   box.querySelector(".garden-goal").textContent =
     left > 0 && !isPast
