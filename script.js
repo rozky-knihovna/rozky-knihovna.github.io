@@ -1,12 +1,18 @@
 // =====================================================
 //  The list of books is in books.js.
 //
-//  READING GOAL: change the number below to set
-//  your goal. The counter counts every book in books.js
-//  whose "finished" date is in the current year.
+//  READING GOALS: how many books you want to read in
+//  each year. Every January, add a new line at the top,
+//  e.g.  2028: 40,
+//  Each year gets its own arch of flowers. A flower is
+//  every book in books.js finished (or reread) that year.
 // =====================================================
-const READING_GOAL = 36;
+const READING_GOALS = {
+  2027: 36,
+  2026: 36
+};
 const CHALLENGE_YEAR = new Date().getFullYear();
+const READING_GOAL = READING_GOALS[CHALLENGE_YEAR] || 36;
 
 // =====================================================
 //  You don't need to change anything below this line
@@ -167,10 +173,38 @@ function render() {
   list.innerHTML = shown.map(b => hasReview(b) ? reviewRow(b) : bookRow(b)).join("");
 }
 
-// ===== Reading goal: the enchanted garden =====
-function drawGarden() {
-  const svg = document.getElementById("garden-svg");
-  if (!svg) return;
+// ===== Reading goal: the enchanted gardens =====
+// One arch of flowers for each year in READING_GOALS, newest first.
+function drawGardens() {
+  const holder = document.getElementById("gardens");
+  if (!holder) return;
+  const years = Object.keys(READING_GOALS)
+    .map(Number)
+    .filter(y => y <= CHALLENGE_YEAR)
+    .sort((a, b) => b - a);
+  if (!years.includes(CHALLENGE_YEAR)) years.unshift(CHALLENGE_YEAR);
+  years.forEach((year, index) => {
+    const goal = READING_GOALS[year] || READING_GOAL;
+    const box = document.createElement("div");
+    box.className = "garden-year";
+    box.innerHTML = `
+      <h3 class="garden-title"></h3>
+      <div class="garden">
+        <svg viewBox="0 0 600 450" role="img"></svg>
+        <div class="garden-text">
+          <p class="garden-count"></p>
+          <p class="garden-goal"></p>
+          <p class="garden-tale"></p>
+        </div>
+      </div>
+      <p class="garden-tooltip" aria-live="polite"></p>`;
+    holder.appendChild(box);
+    drawGarden(box, year, goal, index * 0.4);
+  });
+}
+
+function drawGarden(box, year, goal, delay) {
+  const svg = box.querySelector("svg");
   const NS = "http://www.w3.org/2000/svg";
   const make = (tag, attrs) => {
     const el = document.createElementNS(NS, tag);
@@ -178,34 +212,37 @@ function drawGarden() {
     return el;
   };
 
-  // every book read this year, counting rereads, oldest first
-  const readThisYear = books
+  // every book read that year, counting rereads, oldest first
+  const readThatYear = books
     .map(b => ({
       book: b,
-      date: readDates(b).filter(d => d.startsWith(String(CHALLENGE_YEAR))).sort()[0]
+      date: readDates(b).filter(d => d.startsWith(String(year))).sort()[0]
     }))
     .filter(entry => entry.date)
     .sort((a, b) => a.date.localeCompare(b.date));
-  const read = readThisYear.length;
-  const goal = READING_GOAL;
+  const read = readThatYear.length;
   const left = Math.max(goal - read, 0);
+  const isPast = year < CHALLENGE_YEAR;
 
-  // Text inside the arch
-  document.getElementById("challenge-year").textContent = CHALLENGE_YEAR;
-  document.getElementById("read-count").textContent = read;
-  document.getElementById("garden-summary").textContent =
-    left > 0
-      ? `of ${goal} books read in ${CHALLENGE_YEAR}\n${left} to go`
-      : `of ${goal} books read in ${CHALLENGE_YEAR}`;
+  // Text above and inside the arch
+  box.querySelector(".garden-title").textContent =
+    isPast ? (read >= goal ? `${year} · goal reached` : `${year}`) : `${year}`;
+  box.querySelector(".garden-count").textContent = read;
+  box.querySelector(".garden-goal").textContent =
+    left > 0 && !isPast
+      ? `of ${goal} books read in ${year}\n${left} to go`
+      : `of ${goal} books read in ${year}`;
+  svg.setAttribute("aria-label", `${read} of ${goal} books read in ${year}`);
   const share = read / goal;
   let tale;
-  if (read === 0) tale = "Once upon a time, a reader opened her first book…";
+  if (share >= 1) tale = "And she read happily ever after.";
+  else if (isPast) tale = "The story continues next year.";
+  else if (read === 0) tale = "Once upon a time, a reader opened her first book…";
   else if (share < 0.25) tale = "The adventure has just begun.";
   else if (share < 0.5) tale = "Deep in the enchanted forest.";
   else if (share < 0.75) tale = "Halfway to the castle.";
-  else if (share < 1) tale = "The castle towers are in sight.";
-  else tale = "And she read happily ever after.";
-  document.getElementById("garden-tale").textContent = tale;
+  else tale = "The castle towers are in sight.";
+  box.querySelector(".garden-tale").textContent = tale;
 
   // The arch-shaped vine
   const vine = make("path", {
@@ -230,11 +267,12 @@ function drawGarden() {
   }
 
   // One flower or bud for every book in the goal
+  const tooltip = box.querySelector(".garden-tooltip");
   for (let i = 0; i < goal; i++) {
     const t = ((i + 0.5) / goal) * length;
     const p = pointAt(t), q = pointAt(t + 1);
     const angle = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
-    const entry = readThisYear[i];
+    const entry = readThatYear[i];
     const book = entry && entry.book;
 
     if (book) {
@@ -242,7 +280,7 @@ function drawGarden() {
       const title = make("title", {});
       title.textContent = book.title;
       bloom.appendChild(title);
-      const inner = make("g", { style: `animation-delay: ${0.3 + i * 0.06}s` });
+      const inner = make("g", { style: `animation-delay: ${delay + 0.3 + i * 0.06}s` });
       for (let k = 0; k < 5; k++) {
         inner.appendChild(make("ellipse", {
           class: "petal", cx: 0, cy: -7.5, rx: 5.3, ry: 7.8,
@@ -252,7 +290,7 @@ function drawGarden() {
       inner.appendChild(make("circle", { class: "heart", r: 3.4 }));
       bloom.appendChild(inner);
       const show = () => {
-        document.getElementById("garden-picked").textContent =
+        tooltip.textContent =
           `${book.title} · ${entry.date.length === 4 ? "read in " + entry.date : "finished " + formatDate(entry.date)}`;
       };
       bloom.addEventListener("click", show);
@@ -278,7 +316,7 @@ function drawGarden() {
     });
 }
 
-drawGarden();
+drawGardens();
 
 // ===== Small reading goal on the right side =====
 function drawGoalMini() {

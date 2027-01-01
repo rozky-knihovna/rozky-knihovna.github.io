@@ -40,7 +40,7 @@ All books live in `books.js`, in the `books` list. Books with a `summary` get a 
 
 ## Reading goal
 
-The reading goal counts every book in `books.js` read in the current year, including rereads (`rereads: ["2026"]`). To change the goal, edit `const READING_GOAL = 36;` at the top of `script.js`.
+The reading goal counts every book in `books.js` read in the current year, including rereads (`rereads: ["2026"]`). Each year in `READING_GOALS` at the top of `script.js` gets its own arch of flowers. Every January, add a new line there with that year's goal, e.g. `2028: 40,`.
 
 ## Plans
 

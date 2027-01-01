@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -50,17 +50,9 @@
 
     <div class="band band-sage-light">
       <section id="goal" class="challenge">
-        <h2>Reading goal <span id="challenge-year"></span></h2>
-        <div class="garden">
-          <svg id="garden-svg" viewBox="0 0 600 450" role="img" aria-labelledby="garden-summary"></svg>
-          <div class="garden-text">
-            <p class="garden-count" id="read-count"></p>
-            <p class="garden-goal" id="garden-summary"></p>
-            <p class="garden-tale" id="garden-tale"></p>
-          </div>
-        </div>
-        <p class="garden-tooltip" id="garden-picked" aria-live="polite"></p>
-        <p class="garden-hint">Every flower is a book I finished this year. Tap one to see which.</p>
+        <h2>Reading goal</h2>
+        <div class="gardens" id="gardens"></div>
+        <p class="garden-hint">Every flower is a book I finished that year. Tap one to see which.</p>
       </section>
     </div>
 
@@ -118,7 +110,7 @@
   <!-- Small reading goal that stays on the right while scrolling -->
   <a class="goal-mini" id="goal-mini" href="#goal" hidden></a>
 
-  <script src="books.js?v=4"></script>
-  <script src="script.js?v=4"></script>
+  <script src="books.js?v=6"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
