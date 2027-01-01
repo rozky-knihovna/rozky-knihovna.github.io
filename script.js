@@ -127,7 +127,7 @@ function reviewRow(b) {
       <div class="review-body">
         <p class="byline">
           <span class="avatar" aria-hidden="true"></span>
-          <span>Recenze od Rosie</span>
+          <span>Recenze od Rózi</span>
           ${b.pages ? `<span class="pages">· ${b.pages} ${czPlural(b.pages, "strana", "strany", "stran")}</span>` : ""}
         </p>
         ${section("", b.summary)}
