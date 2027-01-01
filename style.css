@@ -4,6 +4,7 @@
   --merlot: #4B0F1B;   /* deep velvet wine */
   --wine: #7A1F30;     /* lace wine red */
   --leaf: #B9BF99;      /* plaster sage, on dark backgrounds */
+  --gold: #C9A15E;      /* antique gold: lines at the top and around the photo */
   --leaf-dark: #67704C; /* deep sage, on light backgrounds */
   --blush: #EFDCD6;    /* dusty blush */
   --ivory: #F7F1E8;    /* ivory paper */
@@ -66,7 +67,7 @@ h2::after {
 a { color: var(--accent); }
 
 :focus-visible {
-  outline: 2px solid var(--leaf);
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 
@@ -80,7 +81,7 @@ a { color: var(--accent); }
   justify-content: space-between;
   padding: 0.7rem 1.5rem;
   background: var(--merlot);
-  border-bottom: 1px solid var(--leaf);
+  border-bottom: 1px solid var(--gold);
 }
 
 .logo {
@@ -101,13 +102,13 @@ a { color: var(--accent); }
 }
 
 .menu a:hover {
-  color: var(--leaf);
+  color: var(--gold);
 }
 
 .menu-toggle {
   display: none;
   background: none;
-  border: 1px solid var(--leaf);
+  border: 1px solid var(--gold);
   color: var(--ivory);
   padding: 0.3rem 0.9rem;
   border-radius: 999px;
@@ -164,7 +165,7 @@ section, .site-footer {
   display: inline-block;
   margin-top: 0.75rem;
   padding: 0.7rem 1.6rem;
-  border: 1px solid var(--leaf);
+  border: 1px solid var(--gold);
   border-radius: 999px;
   color: var(--ivory);
   text-decoration: none;
@@ -172,18 +173,18 @@ section, .site-footer {
 }
 
 .button:hover {
-  background: var(--leaf);
+  background: var(--gold);
   color: var(--merlot);
 }
 
-/* Photo in an arched frame with a sage outline */
+/* Photo in an arched frame with a gold outline */
 .portrait {
   margin: 0;
   justify-self: center;
   width: 100%;
   max-width: 330px;
   padding: 10px;
-  border: 1px solid var(--leaf);
+  border: 1px solid var(--gold);
   border-radius: 999px 999px 6px 6px;
 }
 
@@ -698,7 +699,7 @@ section, .site-footer {
     flex-direction: column;
     gap: 0;
     background: var(--merlot);
-    border-bottom: 1px solid var(--leaf);
+    border-bottom: 1px solid var(--gold);
   }
 
   .menu.open { display: flex; }
