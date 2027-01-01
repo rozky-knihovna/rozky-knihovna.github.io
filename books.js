@@ -21,8 +21,8 @@ const books = [
     author: "Abby Jimenez",
     genre: "Romance",
     pages: 259,
-    rating: 3,
-    finished: "2026-12-7",
+    rating: 3.5,
+    finished: "2026-12-07",
     summary: `I’m sorry. Even though I love Abby Jimenez and her writing this was not exactly my cup of tea. Getting back together with your ex, and the last story was just really too good to be true.`,
       },
   
@@ -419,6 +419,34 @@ I don't understand why the book aroused such enthusiasm, from the middle of the 
   },
 
   // ----- Books with only a rating -----
+  {
+    title: "Terrible",
+    author: "Nina Špitálníková",
+    genre: "Non-fiction",
+    rating: 5,
+    finished: "2026-12-30"
+  },
+  {
+    title: "A Fate Inked in Blood",
+    author: "Danielle L. Jensen",
+    genre: "Fantasy",
+    rating: 3.5,
+    finished: "2026-12-26"
+  },
+  {
+    title: "Blood Oath",
+    author: "Morgan B. Lee",
+    genre: "Fantasy",
+    rating: 3,
+    finished: "2026-12-24"
+  },
+  {
+    title: "White Water",
+    author: "Kateřina Tučková",
+    genre: "Literary fiction",
+    rating: 3.5,
+    finished: "2026-12-17"
+  },
   {
     title: "I Am Hunger",
     author: "Petra Dvořáková",
