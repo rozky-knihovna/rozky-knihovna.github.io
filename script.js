@@ -186,6 +186,42 @@ function render() {
   list.innerHTML = shown.map(b => hasReview(b) ? reviewRow(b) : bookRow(b)).join("");
 }
 
+// Pohádka pro rok bez cíle: s každou přečtenou knihou další věta
+const NO_GOAL_TALES = [
+  "Bylo nebylo, jedna čtenářka otevřela první knihu…",
+  "Za devatero horami začala první kapitola.",
+  "Cestou potkala mluvícího havrana.",
+  "Havran jí ukázal stezku do začarovaného lesa.",
+  "Dobrodružství teprve začíná.",
+  "Na mýtině rozkvetla první kouzelná růže.",
+  "Stromy v lese šeptají staré příběhy.",
+  "Liška jí prozradila tajemství sedmi klíčů.",
+  "Hluboko v začarovaném lese.",
+  "U studánky potkala vílu, která ráda čte.",
+  "Víla jí darovala lucernu, která svítí do knih.",
+  "Přes řeku ji převezl starý převozník.",
+  "Za řekou začíná kraj draků.",
+  "Drak nespí, čte si pod horou.",
+  "Půjčila si od draka jednu knihu.",
+  "Na kopci se objevila první věž.",
+  "V půli cesty k zámku.",
+  "V podhradí voní čerstvě upečený chleba.",
+  "Stráž u brány chce heslo. Heslo je kniha.",
+  "Brána se otevřela dokořán.",
+  "Na nádvoří kvete stoletá lípa.",
+  "Po točitých schodech nahoru do knihovny.",
+  "Věže zámku už jsou na dohled.",
+  "V zámecké knihovně je tisíc polic.",
+  "Na každé polici čeká jiný příběh.",
+  "Král vyhlásil den čtení.",
+  "Princezna si od ní půjčila oblíbenou knihu.",
+  "Na plese se mluvilo jen o knihách.",
+  "Hodiny odbily půlnoc, ale ona četla dál.",
+  "Zámek se rozzářil tisícem světel.",
+  "A četla šťastně až do smrti.",
+  "A příběh pokračuje dál…"
+];
+
 // ===== Reading goal: the enchanted gardens =====
 // One arch of flowers for each year in READING_GOALS. The buttons at the
 // top left switch between the years, oldest on the left; this year is
@@ -280,7 +316,7 @@ function drawGarden(box, year, goal, delay) {
   svg.setAttribute("aria-label", hasGoal ? `${read} z ${goal} knih přečtených v roce ${year}` : `${read} ${czPlural(read, "kniha přečtená", "knihy přečtené", "knih přečtených")} v roce ${year}`);
   const share = hasGoal ? read / goal : 0;
   let tale;
-  if (!hasGoal) tale = "Čtu pro radost.";
+  if (!hasGoal) tale = NO_GOAL_TALES[Math.min(read, NO_GOAL_TALES.length - 1)];
   else if (share >= 1) tale = "A četla šťastně až do smrti.";
   else if (isPast) tale = "Příběh pokračuje dalším rokem.";
   else if (read === 0) tale = "Bylo nebylo, jedna čtenářka otevřela první knihu…";
