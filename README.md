@@ -62,4 +62,4 @@ The reading goal counts every book in `books.js` read in the current year, inclu
 
 ## Author
 
-Rosie – [Goodreads](https://www.goodreads.com/user/show/40000853-rosie) · [GitHub](https://github.com/HavrdovaRozalie)
+Rózi – [Goodreads](https://www.goodreads.com/user/show/40000853-rosie)
