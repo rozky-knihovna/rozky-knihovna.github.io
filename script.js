@@ -175,17 +175,18 @@ function render() {
 
 // ===== Reading goal: the enchanted gardens =====
 // One arch of flowers for each year in READING_GOALS. The buttons at the
-// top left switch between the years; this year is shown first.
+// top left switch between the years, oldest on the left; this year is
+// shown when the page opens.
 function drawGardens() {
   const holder = document.getElementById("gardens");
   if (!holder) return;
   const years = Object.keys(READING_GOALS)
     .map(Number)
     .filter(y => y <= CHALLENGE_YEAR)
-    .sort((a, b) => b - a);
-  if (!years.includes(CHALLENGE_YEAR)) years.unshift(CHALLENGE_YEAR);
+    .sort((a, b) => a - b);
+  if (!years.includes(CHALLENGE_YEAR)) years.push(CHALLENGE_YEAR);
 
-  // year switcher
+  // year switcher (oldest year on the left)
   const switcher = document.createElement("div");
   switcher.className = "year-switch";
   switcher.setAttribute("role", "group");
@@ -228,7 +229,7 @@ function drawGardens() {
     const button = event.target.closest("button[data-year]");
     if (button) showYear(Number(button.dataset.year));
   });
-  showYear(years[0]);
+  showYear(CHALLENGE_YEAR);
 }
 
 function drawGarden(box, year, goal, delay) {
