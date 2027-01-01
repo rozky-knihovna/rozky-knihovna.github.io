@@ -2,7 +2,7 @@
 
 A website about books. I write reviews of the books I've read, and over time I'll add book recommendations and a book club.
 
-🔗 **Website:** https://havrdovarozalie.github.io/BookWorm/
+🔗 **Website:** https://rozky-knihovna.github.io/
 📚 **Goodreads:** https://www.goodreads.com/user/show/40000853-rosie
 
 ## About
