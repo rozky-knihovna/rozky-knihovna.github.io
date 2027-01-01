@@ -3,15 +3,22 @@
 //
 //  CÍLE ČTENÍ: kolik knih chceš v kterém roce přečíst.
 //  Každý leden přidej nahoru nový řádek, třeba  2028: 40,
+//  0 znamená bez cíle: oblouk jen roste s každou knihou.
 //  Každý rok má svůj oblouk s kytičkami. Kytička je každá
 //  kniha z books.js dočtená (nebo znovu přečtená) v tom roce.
 // =====================================================
 const READING_GOALS = {
-  2027: 36,
+  2027: 0,
   2026: 36
 };
+
+// Poznámka malým písmem pod obloukem daného roku (nepovinné)
+const YEAR_NOTES = {
+  2027: "Na rok 2027 si zatím nedávám žádný cíl, kolik knížek chci přečíst. Letos mě čekají státnice, psaní diplomové práce a k tomu chodím do práce, takže vím, že času bude méně, a do čtení bych se nerada nutila."
+};
+
 const CHALLENGE_YEAR = new Date().getFullYear();
-const READING_GOAL = READING_GOALS[CHALLENGE_YEAR] || 36;
+const READING_GOAL = READING_GOALS[CHALLENGE_YEAR] || 0;
 
 // =====================================================
 //  Odsud dál už nic měnit nemusíš
@@ -201,7 +208,7 @@ function drawGardens() {
 
   const boxes = {};
   years.forEach(year => {
-    const goal = READING_GOALS[year] || READING_GOAL;
+    const goal = READING_GOALS[year] || 0;
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = year;
@@ -219,7 +226,8 @@ function drawGardens() {
           <p class="garden-tale"></p>
         </div>
       </div>
-      <p class="garden-tooltip" aria-live="polite"></p>`;
+      <p class="garden-tooltip" aria-live="polite"></p>
+      ${YEAR_NOTES[year] ? `<p class="garden-note">${escapeHtml(YEAR_NOTES[year])}</p>` : ""}`;
     holder.appendChild(box);
     drawGarden(box, year, goal, 0);
     boxes[year] = box;
@@ -256,19 +264,24 @@ function drawGarden(box, year, goal, delay) {
     .filter(entry => entry.date)
     .sort((a, b) => a.date.localeCompare(b.date));
   const read = readThatYear.length;
+  const hasGoal = goal > 0;
   const left = Math.max(goal - read, 0);
   const isPast = year < CHALLENGE_YEAR;
+  // places for flowers on the arch: the goal, or (without a goal) room that grows with the books
+  const slots = hasGoal ? goal : Math.max(read, 36);
 
   // Text above and inside the arch
   box.querySelector(".garden-count").textContent = read;
-  box.querySelector(".garden-goal").textContent =
-    left > 0 && !isPast
+  box.querySelector(".garden-goal").textContent = !hasGoal
+    ? `${czPlural(read, "kniha", "knihy", "knih")} v roce ${year}`
+    : left > 0 && !isPast
       ? `z ${goal} knih v roce ${year}\nzbývá ${left}`
       : `z ${goal} knih v roce ${year}`;
-  svg.setAttribute("aria-label", `${read} z ${goal} knih přečtených v roce ${year}`);
-  const share = read / goal;
+  svg.setAttribute("aria-label", hasGoal ? `${read} z ${goal} knih přečtených v roce ${year}` : `${read} ${czPlural(read, "kniha přečtená", "knihy přečtené", "knih přečtených")} v roce ${year}`);
+  const share = hasGoal ? read / goal : 0;
   let tale;
-  if (share >= 1) tale = "A četla šťastně až do smrti.";
+  if (!hasGoal) tale = "Čtu pro radost.";
+  else if (share >= 1) tale = "A četla šťastně až do smrti.";
   else if (isPast) tale = "Příběh pokračuje dalším rokem.";
   else if (read === 0) tale = "Bylo nebylo, jedna čtenářka otevřela první knihu…";
   else if (share < 0.25) tale = "Dobrodružství teprve začíná.";
@@ -287,8 +300,8 @@ function drawGarden(box, year, goal, delay) {
   const pointAt = t => vine.getPointAtLength(Math.min(Math.max(t, 0), length));
 
   // Little leaves between the flowers
-  for (let i = 0; i <= goal; i++) {
-    const t = (i / goal) * length;
+  for (let i = 0; i <= slots; i++) {
+    const t = (i / slots) * length;
     const p = pointAt(t), q = pointAt(t + 1);
     const angle = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
     const side = i % 2 === 0 ? -1 : 1;
@@ -301,8 +314,8 @@ function drawGarden(box, year, goal, delay) {
 
   // One flower or bud for every book in the goal
   const tooltip = box.querySelector(".garden-tooltip");
-  for (let i = 0; i < goal; i++) {
-    const t = ((i + 0.5) / goal) * length;
+  for (let i = 0; i < slots; i++) {
+    const t = ((i + 0.5) / slots) * length;
     const p = pointAt(t), q = pointAt(t + 1);
     const angle = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
     const entry = readThatYear[i];
@@ -329,7 +342,7 @@ function drawGarden(box, year, goal, delay) {
       bloom.addEventListener("click", show);
       bloom.addEventListener("focus", show);
       svg.appendChild(bloom);
-    } else {
+    } else if (hasGoal) {
       // closed bud, pointing away from the arch
       svg.appendChild(make("path", {
         class: "bud",
@@ -356,16 +369,16 @@ function drawGoalMini() {
   const mini = document.getElementById("goal-mini");
   if (!mini) return;
   const read = books.filter(b => readDates(b).some(d => d.startsWith(String(CHALLENGE_YEAR)))).length;
-  const share = Math.min(read / READING_GOAL, 1);
-  mini.setAttribute("aria-label", `Reading goal: ${read} z ${READING_GOAL} knih v roce ${CHALLENGE_YEAR}`);
+  const share = READING_GOAL > 0 ? Math.min(read / READING_GOAL, 1) : 0;
+  mini.setAttribute("aria-label", READING_GOAL > 0 ? `Reading goal: ${read} z ${READING_GOAL} knih v roce ${CHALLENGE_YEAR}` : `${read} ${czPlural(read, "kniha", "knihy", "knih")} v roce ${CHALLENGE_YEAR}`);
   mini.innerHTML = `
     <svg viewBox="0 0 60 52" aria-hidden="true">
       <path class="mini-track" d="M8 50 V27 A22 22 0 0 1 52 27 V50" pathLength="100"/>
       ${share > 0 ? `<path class="mini-progress" d="M8 50 V27 A22 22 0 0 1 52 27 V50" pathLength="100"
             stroke-dasharray="${share * 100} 100"/>` : ""}
     </svg>
-    <span class="mini-count">${read}<span class="mini-goal">/${READING_GOAL}</span></span>
-    <span class="mini-label">knih v roce ${CHALLENGE_YEAR}</span>`;
+    <span class="mini-count">${read}${READING_GOAL > 0 ? `<span class="mini-goal">/${READING_GOAL}</span>` : ""}</span>
+    <span class="mini-label">${czPlural(read, "kniha", "knihy", "knih")} v roce ${CHALLENGE_YEAR}</span>`;
   mini.hidden = false;
 
   // Hide it while the top of the page or the big reading goal is on screen
